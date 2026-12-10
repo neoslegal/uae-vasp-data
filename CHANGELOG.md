@@ -5,6 +5,18 @@ All notable changes to this dataset are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Dates use ISO 8601 (`YYYY-MM-DD`).
 
+## [2026-12-10]
+
+### Changed
+- Updated the UAE VASP dataset from the latest source workbook (source last updated 2026-12-08).
+  Total public records: 206 (up from 200). `last_checked` updated to 2026-12-08.
+  Regulator totals: VARA 95, FSRA 74, DFSA 24, CBUAE 7, SCA 6.
+
+### Added
+- 6 new records: Sokin DIFC Limited (DFSA, Money Services), ANIMOCA ASSET MANAGEMENT (AD) LIMITED
+  (FSRA, Fund/Asset Management), Davensi AM FZCO (VARA, 2 records), Stake RWA FZE (VARA,
+  Broker-Dealer Services), and ALTIZAM FINANCIAL LIMITED (FSRA, Issuing a Fiat-Referenced Token).
+
 ## [2026-11-01]
 
 ### Changed
