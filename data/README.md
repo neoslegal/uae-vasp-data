@@ -10,8 +10,9 @@ dedicated CSV file, and a combined JSON file aggregates all records.
 > - **`status`** is a derived dataset status (`"Listed in public register"`) meaning the entity
 >   appeared in the source workbook's licensed-entities list as of 2026-12-08. It is not a
 >   per-entity regulator status and asserts nothing about current activity. No status was inferred.
-> - **`license_date`** is `YYYY-MM-DD` where an exact date is available, or a year-only `YYYY` where
->   only the year is known (valid; month/day never invented).
+> - **`license_date`** is published at the precision the source gives: `YYYY-MM` where the source
+>   gives the month and year, `YYYY` where it gives only the year, and `YYYY-MM-DD` only where it
+>   gives an exact date (month/day never invented).
 > - **`official_website`** is the record's **single approved URL**, taken verbatim from the source
 >   workbook. It may point to the entity's own website, an official announcement, a regulator page, or
 >   another approved source. No URL is inferred, searched for, or generated.
@@ -47,7 +48,7 @@ All CSV files share the same column structure, in this order:
 | `license_type` | No | Category or class of licence/permission held. |
 | `licensed_activities` | No | Virtual asset activities the entity is permitted to perform. |
 | `status` | Yes | Current standing of the record (see provenance note above). |
-| `license_date` | No | Date the licence was issued or became effective (`YYYY-MM-DD`, or `YYYY` if only the year is known). |
+| `license_date` | No | Date the licence was issued or became effective (`YYYY-MM`, `YYYY`, or `YYYY-MM-DD`, at the precision the source gives). |
 | `official_website` | No | The record's single approved URL, taken verbatim from the source. |
 | `last_checked` | Yes | Date the record was last verified against the source (`YYYY-MM-DD`). |
 | `notes` | No | Substantive public context, otherwise blank. |
@@ -55,7 +56,8 @@ All CSV files share the same column structure, in this order:
 ## Conventions
 
 - **Encoding:** UTF-8.
-- **Dates:** ISO 8601 (`YYYY-MM-DD`); `license_date` may be year-only (`YYYY`) where only the year is known.
+- **Dates:** ISO 8601. `last_checked` is `YYYY-MM-DD`; `license_date` is month-only (`YYYY-MM`) or
+  year-only (`YYYY`) where the source gives no more, and `YYYY-MM-DD` only where it gives an exact date.
 - **Empty values:** leave the field blank (no placeholder text).
 - **Multiple values** within `licensed_activities` may be separated by a
   semicolon (`;`).

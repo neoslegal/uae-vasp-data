@@ -43,7 +43,9 @@ through the website contact form: https://neoslegal.co/work-with-top-crypto-lawy
 
 ## Data standards
 
-- Use ISO 8601 dates (`YYYY-MM-DD`) for `license_date` and `last_checked`.
+- Use ISO 8601 dates: `YYYY-MM-DD` for `last_checked`; for `license_date`, the precision the
+  source supports (`YYYY-MM-DD`, month-only `YYYY-MM`, or year-only `YYYY`). Do not state a day or
+  month the source does not give.
 - Keep entity names as they appear in the official source.
 - Do not add speculative, unverified, or invented records.
 - Match the column order defined in [`data/README.md`](data/README.md) and the

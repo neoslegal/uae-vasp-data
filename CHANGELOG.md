@@ -5,6 +5,20 @@ All notable changes to this dataset are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Dates use ISO 8601 (`YYYY-MM-DD`).
 
+## [2026-12-11]
+
+### Changed
+- **`license_date` precision corrected.** The source gives licence dates to the month, so 203
+  records that previously stated a day now carry a month-only value (`YYYY-MM`): 202 values of the
+  form `YYYY-MM-01`, and Maerki Baumann &Co. Ltd. (ADGM Branch) (FSRA), 2026-01-15 → 2026-01. The
+  3 year-only values are unchanged. No records were added or removed (206), and the source workbook
+  is unchanged (last updated 2026-12-08).
+- The JSON Schema now accepts `YYYY-MM` for `license_date`, alongside `YYYY` and `YYYY-MM-DD`;
+  `README.md`, `data/README.md` and `CONTRIBUTING.md` describe the convention. Consumers that parse
+  `license_date` as a full date need to accept the month-only form.
+- This changelog: added the entries for the 2026-09-01 and 2026-10-01 releases and dated the
+  initial release (2026-06-19).
+
 ## [2026-12-10]
 
 ### Changed
@@ -29,6 +43,41 @@ Dates use ISO 8601 (`YYYY-MM-DD`).
   Broker-Dealer Services), Bybit Fintech FZE (Bybit) (VARA, Exchange Services), Payward FZCO
   (VARA, 2 records), Rain MENA FZE (VARA, 2 records), SHIFT INVESTMENTS LIMITED (FSRA, 2 records),
   and Arab Bank (Switzerland) ME Limited (FSRA).
+
+## [2026-10-01]
+
+### Changed
+- Updated the UAE VASP dataset from the latest source workbook (source last updated 2026-09-30).
+  Total public records: 190 (down from 191). `last_checked` updated to 2026-09-30.
+  Regulator totals: VARA 85, FSRA 69, DFSA 23, CBUAE 7, SCA 6.
+
+### Added
+- AEDC Stable Coin-L.L.C (DDSC) (CBUAE, Dirham Payment Token Issuance) restored: the source
+  records no withdrawal date for it.
+
+### Removed
+- BITEXEN MENA LTD and BITEXEN CUSTODY LTD (FSRA), which were removed from the source workbook.
+
+## [2026-09-01]
+
+### Changed
+- Updated the UAE VASP dataset from the latest source workbook (source last updated 2026-08-31).
+  Total public records: 191 (up from 180). `last_checked` updated to 2026-08-31.
+  Regulator totals: VARA 85, FSRA 71, DFSA 23, CBUAE 6, SCA 6.
+- Two entities renamed in the source: Deribit FZE → Deribit FZE (by Coinbase), and Tungsten Custody
+  Solutions Ltd → Tungsten Custody Solutions Ltd (a Zodia Custody company).
+- Selini Capital FZE: `official_website` scheme corrected from `http://` to `https://` on the same
+  host.
+
+### Added
+- 12 new records: Arbeat Group FZE (VARA, 2 records), DIMENT VA EXCHANGE SERVICES DMCC (DVA) (VARA),
+  ARP Digital FZCO (VARA), Flowdesk Omega FZE (VARA), Deribit FZE (by Coinbase) (VARA,
+  Broker-Dealer Services), Onchain Marketplace Ltd (Coinbase) (FSRA, 2 records), Capital Vault
+  Virtual Services - L.L.C. - S.P.C (Capital.com) (SCA, 2 records), Arab Global Virtual Assets
+  Services – L.L.C - S.P.C (SCA), and Remitly Fintech Services – L.L.C- S.P.C (CBUAE).
+
+### Removed
+- AEDC Stable Coin-L.L.C (DDSC) (CBUAE), excluded on a withdrawal marker in the source.
 
 ## [2026-07-31]
 
@@ -65,7 +114,7 @@ Dates use ISO 8601 (`YYYY-MM-DD`).
 ### Added
 - 1 FSRA record: Maerki Baumann &Co. Ltd. (ADGM Branch).
 
-## [Unreleased]
+## [2026-06-19]
 
 ### Added
 - Initial repository structure created.

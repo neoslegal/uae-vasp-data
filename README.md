@@ -35,9 +35,10 @@ Specific notes on this release:
   2026-12-08. It is **not** a per-entity status copied from a regulator and does **not** assert
   that an entity is currently active, withdrawn, or otherwise. No status such as "Active",
   "Inactive", "Revoked", or "Withdrawn" has been inferred.
-- **`license_date`** uses `YYYY-MM-DD` where an exact date is available, and a year-only `YYYY`
-  where only the year is known. Year-only values are valid and intentional; month and day are never
-  invented.
+- **`license_date`** is published at the precision the source gives: `YYYY-MM` where the source
+  gives the month and year, `YYYY` where it gives only the year, and `YYYY-MM-DD` only where it
+  gives an exact date. Month-only and year-only values are valid and intentional; month and day are
+  never invented.
 - **`official_website`** is the record's **single approved URL**, taken verbatim from the source
   workbook. It may point to the entity's own website, an official announcement, a regulator page, or
   another approved source. No URL is inferred, searched for, or generated. A separate `source_url`
@@ -96,7 +97,7 @@ See [`data/README.md`](data/README.md) for a detailed description of each file.
 | `license_type` | Category or class of licence/permission held. |
 | `licensed_activities` | Virtual asset activities the entity is permitted to perform. |
 | `status` | Current standing of the record (see provenance note). |
-| `license_date` | Date the licence was issued or became effective. Preferred format `YYYY-MM-DD`; a year-only value `YYYY` is used where only the year is known. Month/day are never invented. |
+| `license_date` | Date the licence was issued or became effective. Published at the precision the source gives: `YYYY-MM`, `YYYY`, or `YYYY-MM-DD` where an exact date is given. Month/day are never invented. |
 | `official_website` | The record's single approved URL, taken verbatim from the source. May point to the entity's website, an official announcement, a regulator page, or another approved source. |
 | `last_checked` | Date the record was last verified against the source (ISO 8601, `YYYY-MM-DD`). |
 | `notes` | Substantive public context where available; otherwise blank. |
